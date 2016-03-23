@@ -5,10 +5,10 @@ Especially with the sqlite db backend, it doesn't really work because there's so
 A temporary, hacky, slow workaround (which basically defeats Parallel) is to wrap db accesses in `.synchronize` blocks like so:
 
 ```ruby
-DB.synchronized do
-   s = some_model.find_or_create blah: foo
-   s.add_whatever
-   s.save
+DB.synchronize do
+  s = some_model.find_or_create blah: foo
+  s.add_whatever
+  s.save
 end
 ```
 
