@@ -5,7 +5,7 @@ Especially with the sqlite db backend, it doesn't really work because there's so
 A temporary, hacky, slow workaround (which basically defeats Parallel) is to wrap db accesses in `.synchronize` blocks like so:
 
 ```ruby
-DB.synchronize do
+$DB.synchronize do
   s = some_model.find_or_create blah: foo
   s.add_whatever
   s.save
@@ -18,23 +18,23 @@ The following currently results in a `Sequel::DatabaseError: SQLite3::BusyExcept
 ```ruby
 require 'sequel'
 require 'parallel'
-DB = Sequel.connect('sqlite://wontwork.sqlite3')
+$DB = Sequel.connect('sqlite://wontwork.sqlite3') # global var is needed to avoid some thread issues
 
-DB.create_table!(:users) do
+$DB.create_table!(:users) do
   primary_key :id
   String :name, null: false
   index :name, unique: true
 end
-DB.create_table!(:posts) do
+$DB.create_table!(:posts) do
   primary_key :id
   Integer :user_id, null: false, index: true
 end
 
-class User < Sequel::Model(DB)
+class User < Sequel::Model($DB)
   one_to_many :posts
 end
 
-class Post < Sequel::Model(DB)
+class Post < Sequel::Model($DB)
   many_to_one :user
 end
 
