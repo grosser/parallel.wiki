@@ -1,6 +1,6 @@
 # Sequel
 
-The following currently results in a `Sequel::DatabaseError: SQLite3::BusyException: database is locked` error
+The following currently results in a `Sequel::DatabaseError: SQLite3::BusyException: database is locked` error at `sqlite3-1.3.11/lib/sqlite3/statement.rb:108:in 'step'`
 
 ```ruby
 require 'sequel'
