@@ -1,4 +1,17 @@
-# Sequel
+# Sequel + Parallel
+
+Especially with the sqlite db backend, it doesn't really work because there's some unresolved threading issues.
+
+A temporary, hacky, slow workaround (which basically defeats Parallel) is to wrap db accesses in `.synchronize` blocks like so:
+
+```ruby
+DB.synchronized do
+   s = some_model.find_or_create blah: foo
+   s.add_whatever
+   s.save
+end
+```
+
 
 The following currently results in a `Sequel::DatabaseError: SQLite3::BusyException: database is locked` error at `sqlite3-1.3.11/lib/sqlite3/statement.rb:108:in 'step'`
 
