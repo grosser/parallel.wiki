@@ -53,3 +53,5 @@ end
 - `sequel-4.32.0/lib/sequel/model/base.rb:1982:in '_update': Attempt to update object did not result in a single row modification (SQL: UPDATE ....`
 - `sqlite3-1.3.11/lib/sqlite3/database.rb:91:in 'initialize': SQLite3::SQLException: no such table: {{table_name}} (Sequel::DatabaseError)` and it darn well exists and works fine without Parallel, when using Sequel associations
 - `sequel-4.32.0/lib/sequel/database/transactions.rb:101:in 'block in transaction': undefined method '[]' for nil:NilClass (NoMethodError)`
+
+Solved by using [concurrent-ruby](https://github.com/jeremyevans/sequel/issues/1161)
