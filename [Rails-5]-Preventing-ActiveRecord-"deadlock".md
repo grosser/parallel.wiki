@@ -1,6 +1,7 @@
 From: https://github.com/rails/rails/issues/27025
 
-```data = [1, 2, 3] 
+``` ruby
+data = [1, 2, 3] 
 failures = []
 
 ActiveSupport::Dependencies.interlock.permit_concurrent_loads do # Required outside Parallel
